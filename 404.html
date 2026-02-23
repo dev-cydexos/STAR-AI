@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STAR AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=M+PLUS+Rounded+1c:wght@500;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark" data-font="classic">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <div id="authGate" class="auth-gate">
+      <section class="auth-card">
+        <div class="auth-logo">STAR</div>
+        <h1>STAR AI</h1>
+        <p>Перед входом укажи имя и API ключ.</p>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            Имя
+            <input id="nameInput" type="text" maxlength="32" placeholder="Например, CAYDE" required />
+          </label>
+          <label>
+            OpenRouter API key
+            <input
+              id="apiKeyInput"
+              type="password"
+              placeholder="sk-or-v1-..."
+              autocomplete="off"
+              required
+            />
+          </label>
+          <button type="submit" class="btn btn-primary">Войти в STAR AI</button>
+        </form>
+
+        <small>
+          Ключ сохраняется в браузере. Для публичного проекта лучше использовать сервер.
+        </small>
+      </section>
+    </div>
+
+    <main id="appShell" class="app-shell hidden">
+      <aside class="sidebar card">
+        <div class="brand">
+          <div class="logo">STAR</div>
+          <div>
+            <h2>STAR AI</h2>
+            <p id="modelBadge">Model: loading...</p>
+          </div>
+        </div>
+
+        <button id="newChatBtn" class="btn btn-primary">+ Новый чат</button>
+        <div id="chatList" class="chat-list"></div>
+      </aside>
+
+      <section class="chat card">
+        <header class="chat-header">
+          <div>
+            <h3 id="chatTitle">Выберите чат</h3>
+            <p id="statusText" class="status">Готово</p>
+          </div>
+
+          <div class="header-actions">
+            <button id="renameBtn" class="btn btn-ghost">Переименовать</button>
+            <button id="profileBtn" class="profile-btn" title="Профиль и настройки">
+              <span id="profileInitial">S</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="settingsPanel" class="settings-panel hidden">
+          <div class="settings-top">
+            <strong id="profileName">Профиль</strong>
+            <button id="closeSettingsBtn" class="btn btn-ghost">Закрыть</button>
+          </div>
+
+          <section class="settings-block">
+            <p class="settings-title">Тема</p>
+            <div class="chip-row">
+              <button class="chip" data-theme-option="dark">Черная</button>
+              <button class="chip" data-theme-option="light">Белая</button>
+            </div>
+          </section>
+
+          <section class="settings-block">
+            <p class="settings-title">Шрифт</p>
+            <div class="chip-row">
+              <button class="chip" data-font-option="classic">Classic</button>
+              <button class="chip" data-font-option="anime">Anime</button>
+              <button class="chip" data-font-option="minecraft">Minecraft</button>
+            </div>
+          </section>
+
+          <section class="settings-block">
+            <p class="settings-title">API ключ</p>
+            <p id="apiKeyMasked" class="key-preview">Не задан</p>
+            <button id="changeApiKeyBtn" class="btn btn-ghost">Сменить API key</button>
+          </section>
+
+          <section class="settings-block">
+            <p class="settings-title">Инфо</p>
+            <ul class="info-list">
+              <li>Добавлено: загрузка и распознавание фото в чате</li>
+              <li>Исправлено: кнопка отправки выровнена и не растягивается</li>
+              <li>Исправлено: строгая проверка API ключа OpenRouter</li>
+              <li>Добавлено: автологин после перезапуска сайта</li>
+              <li>Добавлено: смена API key в настройках</li>
+              <li>Улучшено: общий визуал и аккуратность интерфейса</li>
+            </ul>
+          </section>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="composer" class="composer">
+          <div class="composer-main">
+            <div id="attachmentPreview" class="attachment-preview hidden">
+              <img id="attachmentImage" alt="attachment preview" />
+              <div class="attachment-meta">
+                <strong id="attachmentName">image</strong>
+                <button id="removeAttachmentBtn" type="button" class="btn btn-ghost">Убрать</button>
+              </div>
+            </div>
+
+            <textarea
+              id="messageInput"
+              rows="1"
+              maxlength="4000"
+              placeholder="Напишите сообщение..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="composer-actions">
+            <label for="imageInput" class="btn btn-ghost">Фото</label>
+            <input id="imageInput" type="file" accept="image/*" hidden />
+            <button id="sendBtn" class="btn btn-send" type="submit">Отправить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-content"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
